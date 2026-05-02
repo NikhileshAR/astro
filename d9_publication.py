@@ -223,9 +223,10 @@ drift_uas = drift_AU * AU_to_uas
 
 ax1.annotate('', xy=(apo_x[-1], apo_y[-1]), xytext=(apo_x[0], apo_y[0]),
              arrowprops=dict(arrowstyle='->', color='#E07B00', lw=2.0))  
-ax1.text(apo_x[0]-3500, apo_y[0]+400,
+ax1.text(0.97, 0.97,
          f'GR drift:\n{drift_uas:.0f} $\\mu$as\n({N_show}$\\times${P_out_yr:.0f} yr)',
          color='#E07B00', fontsize=8, zorder=15,
+         transform=ax1.transAxes, ha='right', va='top',
          bbox=dict(boxstyle='round,pad=0.3', facecolor='white',
                    edgecolor='#E07B00', alpha=0.9))                      
 ax1.plot(0, 0, '*', color='#E07B00', ms=12, zorder=10, label='Sgr A*') 
@@ -308,20 +309,16 @@ bars_ain  = ax4.bar(x + width/2, a_in_cases, width,
                     linewidth=0.6, label='$a_{\\rm in}$ (AU)')
 
 ax4.set_ylabel('Semi-major axis (AU)')
+min_ratio = min(a_crit_cases)/min(a_in_cases)
 ax4.set_title('GR quenching: $a_{\\rm crit}$ vs $a_{\\rm in}$\n'
-              f'$a_{{\\rm crit}}$ exceeds $a_{{\\rm in}}$ by factor ~17 in all cases')
+              f'$a_{{\\rm crit}}$ exceeds $a_{{\\rm in}}$ by ~{min_ratio:.0f}x in every case')
 ax4.set_xticks(x)
 ax4.set_xticklabels(case_labels, rotation=35, ha='right')
-ax4.legend(fontsize=8, framealpha=0.9)
-
-# annotation showing the gap factor
-ax4.text(0.02, 0.97,
-         f'Min ratio $a_{{\\rm crit}}/a_{{\\rm in}}$: {min(a_crit_cases)/min(a_in_cases):.0f}x\n'
-         f'GR quenching confirmed\nin all 9 parameter cases',
-         transform=ax4.transAxes, ha='left', va='top',
-         fontsize=8, color='#1a6faf',
-         bbox=dict(boxstyle='round,pad=0.4', facecolor='white',
-                   edgecolor='#1a6faf', alpha=0.95))
+ax4.set_xlabel(f'Min $a_{{\\rm crit}}/a_{{\\rm in}}$ = {min_ratio:.0f}x  |  GR quenching confirmed in all 9 cases',
+               fontsize=8, color='#1a6faf')
+ax4.legend(fontsize=8, framealpha=0.9,
+           loc='lower center', bbox_to_anchor=(0.5, 1.13),
+           ncol=2, borderaxespad=0)
 
 plt.savefig('d9_publication.png', dpi=300,                              
             bbox_inches='tight', facecolor='white')                       
