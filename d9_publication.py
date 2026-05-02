@@ -13,7 +13,7 @@ year_s  = 365.25*24*3600
 r2as    = (180/np.pi)*3600
 
 
-# PARAMETERS — ALL FROM PEISSKER ET AL. 2024
+# PARAMETERS
 M_D9a   = 2.80 * M_sun;   dM_D9a = 0.50 * M_sun
 M_D9b   = 0.73 * M_sun;   dM_D9b = 0.14 * M_sun
 M_bin   = M_D9a + M_D9b
@@ -26,7 +26,7 @@ a_in    = 1.59 * AU;      da_in = 0.01 * AU
 e_in    = 0.45;           de_in = 0.01
 P_in_yr = 372.0/365.25;   P_in_s = P_in_yr * year_s
 
-# Outer orbit — from paper values
+# Outer orbit
 a_out    = 44e-3 * pc_to_m  
 a_out_AU = a_out / AU
 e_out    = 0.32
@@ -70,8 +70,8 @@ dphi_in_uas_yr  = (dphi_in * r2as) / P_in_yr * 1e6
 
 # CALC 3 — GR QUENCHING ±1σ ALL PARAMETERS
 # ratio = omega_GR / omega_VLK
-# ratio > 1 = GR faster = VLK quenched = merger scenario invalid
-# ratio < 1 = VLK faster = VLK active = merger scenario valid
+# ratio > 1 => GR faster => VLK quenched => merger scenario invalid
+# ratio < 1 => VLK faster => VLK active => merger scenario valid
 
 og_central    = omega_gr(M_bin, a_in, e_in)
 ov_central    = omega_vlk(M_sgr, M_sgr+M_bin, a_in, a_out, P_out_s)
